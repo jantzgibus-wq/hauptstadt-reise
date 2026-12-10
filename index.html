@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#8c1c2e">
+<title>Hauptstadt-Reise Europa</title>
+<meta name="claude:search" content="Lernspiele zu den Hauptstädten Europas für Kinder der 5. Klasse, auf dem iPad gespielt: Entdecken-Liste, Lernkarten, Memory, Quiz mit Auswahl oder Eintippen, 60-Sekunden-Blitzrunde und Duell zu zweit. Ein Reisepass sammelt Stempel für jede sicher gewusste Hauptstadt. Passrote Fläche mit weissen Karten und Stempeln, QR-Codes für die Klasse.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,600;9..40,700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: fröhliches Lernspiel für 11-Jährige, klar, gross, ermutigend
+   IDEA: ein Reisepass, der sich mit Stempeln füllt
+   PICTURE: das Spiel selbst; auf der Startseite der offene Pass
+   COLOUR+TYPE: Passrot, Papierweiss, Stempelblau, Sternengold; Outfit 800 + DM Sans
+   LAYOUT: eine Spalte bis 760px, Stufen-Leiste oben, grosse Knöpfe */
+:root{color-scheme:dark;--bg:#8c1c2e;--deep:#6b1323;--paper:#ffffff;--ink:#1b1f2a;--blue:#2a4fb5;--green:#1f8a5b;--gold:#f4c430;--wrong:#d93a2b;--mute:#f3c9cf;--line:rgba(255,255,255,.2)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:#fff;font:17px/1.5 "DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
+h1,h2,.serif{font-family:Outfit,system-ui,sans-serif;font-weight:800;line-height:1.1;letter-spacing:-.01em;text-wrap:balance;margin:0}
+button,input{font:inherit}button{cursor:pointer;border:0;min-height:50px;border-radius:999px;touch-action:manipulation}
+input{min-height:54px;border-radius:16px;border:3px solid #d7dbe6;background:#fff;color:var(--ink);padding:10px 16px;font-size:20px;width:100%}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{position:sticky;top:0;z-index:5;background:var(--deep);padding:10px 12px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.top::-webkit-scrollbar{display:none}
+.top a{flex:none;color:#fff;text-decoration:none;padding:10px 14px;border-radius:999px;font-weight:600;font-size:15px;border:1px solid var(--line);white-space:nowrap}
+.top a i{font-style:normal;display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--gold);color:var(--ink);font-size:13px;font-weight:700;margin-right:6px}
+.top a[aria-current=page]{background:#fff;color:var(--ink)}
+main{max-width:760px;margin:0 auto;padding:20px 16px 90px}
+.view{display:none}.view.on{display:block}
+.kick{color:var(--mute);font-size:15px;margin:0 0 6px;font-weight:600}
+h1{font-size:clamp(34px,8vw,50px)}
+h2{font-size:clamp(28px,6.5vw,40px);margin-bottom:8px}
+h3{font-size:17px;margin:22px 0 8px;color:var(--mute);font-weight:700}
+.lead{color:var(--mute);margin:8px 0 18px;font-size:18px}
+.panel{background:var(--deep);border-radius:18px;padding:16px 18px;margin-top:14px}
+.panel summary{cursor:pointer;font-weight:700;min-height:28px}
+.panel p{margin:10px 0 0}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.btn{background:#fff;color:var(--ink);font-weight:700;padding:12px 22px;flex:1 1 auto;font-size:18px;border-radius:999px;min-height:50px}
+.btn.alt{background:transparent;color:#fff;border:2px solid var(--line)}
+.btn.gold{background:var(--gold);color:var(--ink)}
+.btn:disabled{opacity:.4}
+.note{color:var(--mute);font-size:15px;margin-top:12px}
+.seg{display:flex;background:var(--deep);border-radius:999px;padding:4px;gap:4px;margin-top:12px}
+.seg button{flex:1;background:transparent;color:#fff;font-weight:600;min-height:46px;padding:0 10px;font-size:16px}
+.seg button[aria-pressed=true]{background:#fff;color:var(--ink)}
+.setbar{display:flex;align-items:center;gap:10px;justify-content:space-between;background:rgba(255,255,255,.1);border-radius:999px;padding:6px 6px 6px 16px;margin-top:12px;font-size:15px}
+.setbar button{background:#fff;color:var(--ink);font-weight:700;min-height:40px;padding:0 16px;flex:none;font-size:15px}
+.card{background:var(--paper);color:var(--ink);border-radius:24px;padding:26px 22px;box-shadow:0 10px 0 rgba(0,0,0,.25);margin-top:16px;text-align:center;animation:pop .3s ease-out}
+.card small{display:block;font-weight:700;color:var(--blue);font-size:15px}
+.card .serif{font-size:clamp(34px,9vw,54px);margin:10px 0 4px}
+@keyframes pop{from{transform:translateY(10px) rotate(-1deg);opacity:.2}}
+.prog{height:12px;background:rgba(255,255,255,.18);border-radius:9px;overflow:hidden;margin-top:14px}
+.prog i{display:block;height:100%;background:var(--gold);border-radius:9px;transition:width .3s}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:40;background:#fff;color:var(--ink);border-radius:20px;padding:12px 20px 12px 12px;display:flex;align-items:center;gap:12px;box-shadow:0 10px 30px rgba(0,0,0,.35);font-weight:700;animation:pop .35s ease-out;max-width:92vw}
+.toast svg{width:54px;height:54px;flex:none}
+.sheet{position:fixed;inset:0;z-index:30;background:rgba(20,8,12,.7);display:none;align-items:flex-end;justify-content:center}
+.sheet.on{display:flex}
+.sheet>div{background:var(--paper);color:var(--ink);width:min(640px,100%);border-radius:24px 24px 0 0;padding:22px 20px 28px;max-height:90vh;overflow:auto}
+.regs{display:grid;gap:8px;margin-top:12px}
+.regs button{display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left;background:#f1f2f6;color:var(--ink);border-radius:16px;padding:10px 16px;font-weight:700;border:3px solid transparent}
+.regs button[aria-pressed=true]{border-color:var(--blue);background:#e6ecfb}
+.regs button span{font-weight:600;font-size:14px;color:#5a6070}
+</style>
+<nav class="top" id="nav" aria-label="Spiele">
+  <a href="#start">Start</a>
+  <a href="#entdecken"><i>1</i>Entdecken</a>
+  <a href="#karten"><i>2</i>Lernkarten</a>
+  <a href="#memory"><i>3</i>Memory</a>
+  <a href="#quiz"><i>4</i>Quiz</a>
+  <a href="#blitz"><i>5</i>Blitz</a>
+  <a href="#duell"><i>6</i>Duell</a>
+  <a href="#pass">Mein Pass</a>
+  <a href="#qr">QR-Codes</a>
+</nav>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetT"><div>
+  <h2 id="sheetT" style="font-size:28px">Welche Länder übst du?</h2>
+  <p style="margin:6px 0 0;color:#5a6070">Tipp: Fang mit einer Region an. Wenn du sie kannst, nimm die nächste dazu.</p>
+  <div class="regs" id="regs"></div>
+  <div class="row"><button class="btn" style="background:var(--ink);color:#fff" id="regAll">Alle Regionen</button><button class="btn gold" id="sheetOk">Fertig</button></div>
+</div></div>
+<main>
+
+<style>
+.hero{display:flex;justify-content:center;margin:4px 0 14px}
+.hero svg{width:min(330px,80vw);height:auto}
+.steps{display:grid;gap:12px;margin-top:8px}
+.step{display:grid;grid-template-columns:56px 1fr auto;gap:14px;align-items:center;background:var(--paper);color:var(--ink);border-radius:18px;padding:14px 16px;text-decoration:none;box-shadow:0 6px 0 rgba(0,0,0,.22)}
+.step .n{width:56px;height:56px;border-radius:50%;background:var(--bg);color:#fff;display:grid;place-items:center;font-family:Outfit,sans-serif;font-size:26px}
+.step b{font-family:Outfit,sans-serif;font-size:22px;display:block;line-height:1.1}
+.step span{font-size:15px;color:#4d5364;display:block;margin-top:2px}
+.step em{font-style:normal;font-size:13px;font-weight:700;color:var(--blue);white-space:nowrap}
+.passline{display:flex;align-items:center;gap:14px;background:var(--deep);border-radius:18px;padding:14px 16px;margin-top:14px;color:#fff;text-decoration:none}
+.passline .serif{font-size:34px;color:var(--gold)}
+</style>
+<section class="view" id="v-start">
+  <div class="hero" aria-hidden="true">
+    <svg viewBox="0 0 340 200">
+      <rect x="24" y="22" width="292" height="168" rx="14" fill="#000" opacity=".22"/>
+      <rect x="20" y="14" width="146" height="168" rx="12" fill="#6b1323"/>
+      <g fill="#f4c430"><circle cx="93" cy="58" r="4"/><circle cx="111" cy="63" r="4"/><circle cx="124" cy="76" r="4"/><circle cx="129" cy="94" r="4"/><circle cx="124" cy="112" r="4"/><circle cx="111" cy="125" r="4"/><circle cx="93" cy="130" r="4"/><circle cx="75" cy="125" r="4"/><circle cx="62" cy="112" r="4"/><circle cx="57" cy="94" r="4"/><circle cx="62" cy="76" r="4"/><circle cx="75" cy="63" r="4"/></g>
+      <text x="93" y="164" text-anchor="middle" fill="#f4c430" font-family="Outfit,sans-serif" font-weight="800" font-size="14">Reisepass</text>
+      <rect x="166" y="14" width="150" height="168" rx="12" fill="#fff"/>
+      <line x1="166" y1="20" x2="166" y2="176" stroke="#e2e4ea" stroke-width="2"/>
+      <g transform="rotate(-12 210 60)"><circle cx="210" cy="60" r="28" fill="none" stroke="#2a4fb5" stroke-width="4"/><text x="210" y="65" text-anchor="middle" fill="#2a4fb5" font-family="Outfit,sans-serif" font-weight="800" font-size="14">PARIS</text></g>
+      <g transform="rotate(9 278 78)"><rect x="248" y="56" width="60" height="42" rx="8" fill="none" stroke="#1f8a5b" stroke-width="4"/><text x="278" y="82" text-anchor="middle" fill="#1f8a5b" font-family="Outfit,sans-serif" font-weight="800" font-size="14">WIEN</text></g>
+      <g transform="rotate(-5 236 138)"><circle cx="236" cy="138" r="28" fill="none" stroke="#8c1c2e" stroke-width="4" stroke-dasharray="6 4"/><text x="236" y="143" text-anchor="middle" fill="#8c1c2e" font-family="Outfit,sans-serif" font-weight="800" font-size="13">ROM</text></g>
+      <text x="292" y="150" fill="#c3c7d2" font-family="Outfit,sans-serif" font-weight="800" font-size="30">?</text>
+    </svg>
+  </div>
+  <h1>Hauptstadt-Reise durch Europa</h1>
+  <p class="lead">Reise durch Europa und sammle Stempel. Für jede Hauptstadt, die du sicher kannst, bekommst du einen Stempel in deinen Pass. Spiel die Stufen der Reihe nach: Jede macht dich ein bisschen sicherer.</p>
+  <div class="setbar"><span id="setInfo0"></span><button data-set>Länder wählen</button></div>
+  <div class="steps" id="steps"></div>
+  <a class="passline" href="#pass"><span class="serif" id="passCount">0</span><span><b>Stempel in deinem Pass</b><br><span style="color:var(--mute);font-size:15px">Antippen, um deinen Pass anzuschauen</span></span></a>
+</section>
+
+<style>
+.list{display:grid;gap:8px;margin-top:14px}
+.lrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 34px;gap:10px;align-items:center;background:var(--paper);color:var(--ink);border-radius:14px;padding:12px 14px;text-align:left;font-weight:600;min-height:56px;border-radius:14px}
+.lrow .cap{font-family:Outfit,sans-serif;font-size:20px;color:var(--blue)}
+.lrow .cap.hid{color:transparent;background:#e7e9f0;border-radius:10px;text-shadow:none}
+.lrow .cap.hid::after{content:"antippen";color:#7a8091;font:600 14px "DM Sans",sans-serif;padding-left:10px}
+.lrow svg{width:30px;height:30px}
+.reg h3{color:#fff;font-family:Outfit,sans-serif;font-size:22px;margin:22px 0 0}
+</style>
+<section class="view" id="v-entdecken">
+  <p class="kick">Stufe 1 · Allein oder zu zweit</p>
+  <h2>Entdecken</h2>
+  <details class="panel"><summary>So geht's</summary><p>Lies die Länder und ihre Hauptstädte. Sprich sie halblaut aus, das hilft beim Merken. Dann tippst du auf <b>Hauptstädte abdecken</b>: Jetzt sind sie versteckt. Überleg dir zuerst die Antwort und tippe dann auf die Zeile, um zu kontrollieren.</p></details>
+  <div class="setbar"><span id="setInfo1"></span><button data-set>ändern</button></div>
+  <div class="seg" role="group" aria-label="Ansicht"><button id="eShow" aria-pressed="true">Alles sehen</button><button id="eHide" aria-pressed="false">Hauptstädte abdecken</button></div>
+  <div id="eList"></div>
+</section>
+
+<style>
+.flip{background:var(--paper);color:var(--ink);border-radius:24px;min-height:250px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:8px;padding:26px 20px;box-shadow:0 10px 0 rgba(0,0,0,.25);margin-top:16px;text-align:center;width:100%;animation:pop .3s ease-out}
+.flip small{font-weight:700;color:var(--blue);font-size:15px}
+.flip .serif{font-size:clamp(34px,9vw,56px)}
+.flip .ans{color:var(--green)}
+.flip .tap{color:#7a8091;font-size:15px}
+</style>
+<section class="view" id="v-karten">
+  <p class="kick">Stufe 2 · Allein</p>
+  <h2>Lernkarten</h2>
+  <details class="panel"><summary>So geht's</summary><p>Du siehst ein Land. Denk dir die Hauptstadt (oder sag sie leise). Tippe dann auf die Karte, um sie umzudrehen. Sei ehrlich: Wusstest du es, tippst du auf <b>Gewusst</b>, die Karte ist erledigt. Sonst tippst du auf <b>Nochmals</b>, dann kommt die Karte bald wieder. Fertig bist du, wenn alle Karten erledigt sind.</p></details>
+  <div class="setbar"><span id="setInfo2"></span><button data-set>ändern</button></div>
+  <div class="seg" role="group" aria-label="Richtung"><button id="kDir0" aria-pressed="true">Land → Hauptstadt</button><button id="kDir1" aria-pressed="false">Hauptstadt → Land</button></div>
+  <div class="prog"><i id="kProg" style="width:0"></i></div>
+  <p class="note" id="kInfo"></p>
+  <div id="kBox"></div>
+</section>
+
+<style>
+.mgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}
+@media(min-width:620px){.mgrid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.mc{aspect-ratio:4/3;min-height:0;border-radius:16px;font-weight:700;font-size:clamp(14px,3.4vw,19px);line-height:1.15;padding:6px;box-shadow:0 5px 0 rgba(0,0,0,.25);transition:transform .15s}
+.mc.back{background:var(--deep);color:var(--gold);border:2px dashed rgba(244,196,48,.5);font-family:Outfit,sans-serif;font-size:30px}
+.mc.land{background:#fff;color:var(--ink)}
+.mc.stadt{background:#e6ecfb;color:var(--blue);font-family:Outfit,sans-serif}
+.mc.ok{background:var(--green);color:#fff;opacity:.85;transform:scale(.96)}
+.mc.no{background:var(--wrong);color:#fff}
+</style>
+<section class="view" id="v-memory">
+  <p class="kick">Stufe 3 · Allein oder zu zweit abwechselnd</p>
+  <h2>Hauptstadt-Memory</h2>
+  <details class="panel"><summary>So geht's</summary><p>Unter den Karten sind Länder (weiss) und Hauptstädte (blau). Deck zwei Karten auf. Passen Land und Hauptstadt zusammen, bleiben sie offen. Sonst drehen sie sich wieder um. Merk dir gut, wo was liegt! Schaffst du es mit wenig Zügen? Zu zweit: Wer ein Paar findet, darf nochmals.</p></details>
+  <div class="setbar"><span id="setInfo3"></span><button data-set>ändern</button></div>
+  <p class="note" id="mInfo"></p>
+  <div class="mgrid" id="mGrid"></div>
+  <div class="row"><button class="btn alt" id="mNew">Neues Memory</button></div>
+</section>
+
+<style>
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+.opts button{background:#fff;color:var(--ink);border-radius:18px;min-height:68px;font-weight:700;font-size:19px;padding:8px 12px;box-shadow:0 5px 0 rgba(0,0,0,.25);line-height:1.2}
+.opts button.ok{background:var(--green);color:#fff}
+.opts button.no{background:var(--wrong);color:#fff}
+.fb{border-radius:18px;padding:14px 18px;margin-top:14px;font-weight:700;font-size:18px}
+.fb.ok{background:var(--green)}.fb.no{background:#fff;color:var(--wrong)}
+.fb.no b{color:var(--ink)}
+.score{display:flex;justify-content:space-between;gap:10px;margin-top:14px;font-weight:700}
+.miss{display:grid;gap:6px;margin-top:10px}
+.miss div{background:#fff;color:var(--ink);border-radius:12px;padding:10px 14px;display:flex;justify-content:space-between;gap:10px;font-weight:600}
+.miss div b{color:var(--blue);font-family:Outfit,sans-serif}
+</style>
+<section class="view" id="v-quiz">
+  <p class="kick">Stufe 4 · Allein</p>
+  <h2>Hauptstadt-Quiz</h2>
+  <details class="panel"><summary>So geht's</summary><p>10 Fragen. Bei <b>Auswählen</b> tippst du die richtige von vier Antworten an. Bei <b>Eintippen</b> schreibst du die Antwort selbst, das ist die Profi-Stufe. Kleine Tippfehler sind okay, du siehst dann, wie man es richtig schreibt. Am Schluss siehst du, welche du nochmals üben solltest.</p></details>
+  <div class="setbar"><span id="setInfo4"></span><button data-set>ändern</button></div>
+  <div class="seg" role="group" aria-label="Art"><button id="qM0" aria-pressed="true">Auswählen</button><button id="qM1" aria-pressed="false">Eintippen (Profi)</button></div>
+  <div class="seg" role="group" aria-label="Richtung"><button id="qD0" aria-pressed="true">Land → Hauptstadt</button><button id="qD1" aria-pressed="false">Hauptstadt → Land</button></div>
+  <div class="prog"><i id="qProg" style="width:0"></i></div>
+  <div id="qBox"></div>
+</section>
+
+<style>
+.tmr{display:flex;align-items:center;gap:12px;margin-top:14px;background:var(--deep);border-radius:18px;padding:10px 16px}
+.tmr .t{font-family:Outfit,sans-serif;font-size:40px;min-width:2.4ch;font-variant-numeric:tabular-nums}
+.tmr .bar{flex:1;height:12px;border-radius:9px;background:rgba(255,255,255,.18);overflow:hidden}
+.tmr .bar i{display:block;height:100%;width:100%;background:var(--gold);transition:width .25s linear}
+.tmr .pts{font-family:Outfit,sans-serif;font-size:32px;color:var(--gold)}
+.tf{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.tf button{min-height:84px;border-radius:22px;font-weight:700;font-size:22px;box-shadow:0 6px 0 rgba(0,0,0,.25)}
+.flash-ok{animation:fok .35s}.flash-no{animation:fno .35s}
+@keyframes fok{50%{box-shadow:0 0 0 8px var(--green)}}
+@keyframes fno{50%{box-shadow:0 0 0 8px var(--wrong);transform:translateX(6px)}}
+</style>
+<section class="view" id="v-blitz">
+  <p class="kick">Stufe 5 · Allein, gegen die Uhr</p>
+  <h2>Blitz-Runde</h2>
+  <details class="panel"><summary>So geht's</summary><p>Du hast 60 Sekunden. Auf der Karte steht ein Satz, zum Beispiel «Die Hauptstadt von Polen ist Prag.» Stimmt das? Tippe so schnell wie möglich auf <b>Richtig</b> oder <b>Falsch</b>. Jede richtige Antwort gibt einen Punkt, eine falsche kostet einen. Knackst du deinen Rekord?</p></details>
+  <div class="setbar"><span id="setInfo5"></span><button data-set>ändern</button></div>
+  <div class="tmr"><span class="t" id="bT">60</span><span class="bar"><i id="bBar"></i></span><span class="pts" id="bPts">0</span></div>
+  <div id="bBox"></div>
+</section>
+
+<style>
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.side{border-radius:20px;padding:12px;display:flex;flex-direction:column;gap:8px}
+.side.a{background:var(--blue)}.side.b{background:var(--green)}
+.side .hd{display:flex;justify-content:space-between;align-items:center;font-weight:700}
+.side .hd .serif{font-size:34px}
+.side button{background:#fff;color:var(--ink);border-radius:14px;min-height:60px;font-weight:700;font-size:17px;line-height:1.15;padding:6px 8px}
+.side button:disabled{opacity:.35}
+.side.win{box-shadow:0 0 0 5px var(--gold)}
+.side.lock{opacity:.55}
+.dq{background:#fff;color:var(--ink);border-radius:20px;padding:16px;text-align:center;margin-top:14px}
+.dq .serif{font-size:clamp(28px,7vw,42px)}
+.dq small{display:block;font-weight:700;color:#5a6070}
+</style>
+<section class="view" id="v-duell">
+  <p class="kick">Stufe 6 · Zu zweit an einem iPad</p>
+  <h2>Hauptstadt-Duell</h2>
+  <details class="panel"><summary>So geht's</summary><p>Legt das iPad quer zwischen euch. Jede Person hat ihre Seite mit vier Antworten. In der Mitte steht das Land. Wer zuerst die richtige Hauptstadt antippt, bekommt den Punkt. Achtung: Wer falsch tippt, ist für diese Frage gesperrt! Wer zuerst 7 Punkte hat, gewinnt.</p></details>
+  <div class="setbar"><span id="setInfo6"></span><button data-set>ändern</button></div>
+  <div class="row" id="dNames"><input id="dA" maxlength="14" placeholder="Name Spieler:in 1" autocomplete="off" style="flex:1 1 200px"><input id="dB" maxlength="14" placeholder="Name Spieler:in 2" autocomplete="off" style="flex:1 1 200px"></div>
+  <div class="row" id="dStartRow"><button class="btn gold" id="dStart">Duell starten</button></div>
+  <div id="dGame" hidden>
+    <div class="dq"><small id="dNo"></small><div class="serif" id="dQ"></div></div>
+    <div class="duo"><div class="side a" id="dSA"></div><div class="side b" id="dSB"></div></div>
+    <div class="row"><button class="btn alt" id="dStop">Duell beenden</button></div>
+  </div>
+</section>
+
+<style>
+.stamps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+@media(min-width:560px){.stamps{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.stamp{background:#fff;border-radius:16px;padding:10px 6px;text-align:center;color:var(--ink)}
+.stamp svg{width:74px;height:74px;display:block;margin:0 auto}
+.stamp b{display:block;font-size:14px;line-height:1.2;margin-top:4px}
+.stamp span{display:block;font-size:12.5px;color:#6a7080}
+.dotsm{display:flex;justify-content:center;gap:4px;margin-top:4px}
+.dotsm i{width:9px;height:9px;border-radius:50%;background:#dfe2ea}.dotsm i.f{background:var(--gold)}
+.confirm{background:#fff;color:var(--ink);border-radius:18px;padding:14px 16px;margin-top:12px}
+</style>
+<section class="view" id="v-pass">
+  <p class="kick">Dein Fortschritt</p>
+  <h2>Mein Reisepass</h2>
+  <p class="lead" style="margin-bottom:0">Jedes Mal, wenn du eine Hauptstadt richtig weisst, füllt sich ein Punkt. Bei drei Punkten bekommst du den Stempel. Ein Fehler nimmt einen Punkt weg, also: dranbleiben!</p>
+  <div class="prog"><i id="pProg" style="width:0"></i></div>
+  <p class="note" id="pInfo"></p>
+  <div id="pList"></div>
+  <div class="row"><button class="btn alt" id="pReset">Pass zurücksetzen</button></div>
+  <div class="confirm" id="pConf" hidden><b>Wirklich alle Stempel löschen?</b><div class="row"><button class="btn" style="background:var(--wrong);color:#fff" id="pYes">Ja, löschen</button><button class="btn" style="background:#eef0f5" id="pNo">Nein</button></div></div>
+</section>
+
+<style>
+.qrsheet{background:#fff;color:var(--ink);border-radius:20px;padding:20px;margin-top:14px}
+.qrsheet .hub{display:grid;grid-template-columns:160px minmax(0,1fr);gap:16px;align-items:center;border:2px solid var(--bg);border-radius:16px;padding:12px}
+.qrsheet svg{width:100%;height:auto;display:block}
+.qrgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+@media(min-width:520px){.qrgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.qrgrid div{border:1.5px solid #e3e5ec;border-radius:14px;padding:10px;text-align:center}
+.qrgrid b{display:block;font-family:Outfit,sans-serif;font-size:16px;line-height:1.15;color:var(--bg);margin-top:4px}
+.qrgrid span{font-size:13px;color:#5a6070}
+</style>
+<section class="view" id="v-qr">
+  <p class="kick">Für die Lehrperson</p>
+  <h2>QR-Codes für die Klasse</h2>
+  <p class="lead" style="margin-bottom:0">Ein Code führt zur Startseite mit allen Spielen, die anderen direkt in eine Stufe. Die Karte gibt es als A4-Bild zum Drucken oder für die Wandtafel.</p>
+  <div class="row"><button class="btn gold" id="qrDl">A4-Karte herunterladen (PNG)</button></div>
+  <p class="note" id="qrMsg" hidden></p>
+  <div class="qrsheet">
+    <div class="hub"><div id="qr-start"></div><div><small style="color:var(--bg);font-weight:700">Ein Code für alles</small><div class="serif" style="font-size:26px;color:var(--ink)">Alle sechs Stufen</div><span style="font-size:14px;color:#5a6070">Startseite, oben im Menü die Stufe wählen.</span></div></div>
+    <div class="qrgrid" id="qrGrid"></div>
+  </div>
+</section>
+</main>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store={get(k,d){try{const v=localStorage.getItem('eu26-'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('eu26-'+k,JSON.stringify(v))}catch(e){}}};
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const seg=(btns,on)=>btns.forEach(b=>b.setAttribute('aria-pressed',b===on?'true':'false'));
+
+/* ---------- Daten: Land, Hauptstadt, weitere erlaubte Schreibweisen ---------- */
+const REG=[
+ ["Schweiz und Nachbarn",[["Schweiz","Bern"],["Deutschland","Berlin"],["Frankreich","Paris"],["Italien","Rom","roma"],["Österreich","Wien"],["Liechtenstein","Vaduz"]]],
+ ["Westeuropa",[["Belgien","Brüssel","bruxelles|brussel"],["Niederlande","Amsterdam"],["Luxemburg","Luxemburg","luxembourg"],["Grossbritannien","London"],["Irland","Dublin"],["Monaco","Monaco"]]],
+ ["Nordeuropa",[["Dänemark","Kopenhagen","kobenhavn"],["Norwegen","Oslo"],["Schweden","Stockholm"],["Finnland","Helsinki"],["Island","Reykjavik"],["Estland","Tallinn"],["Lettland","Riga"],["Litauen","Vilnius","wilna"]]],
+ ["Südeuropa",[["Spanien","Madrid"],["Portugal","Lissabon","lisboa"],["Andorra","Andorra la Vella"],["Malta","Valletta"],["Griechenland","Athen","athens|athina"],["San Marino","San Marino"],["Vatikanstadt","Vatikanstadt","vatikan"],["Zypern","Nikosia","nicosia"]]],
+ ["Mitteleuropa",[["Polen","Warschau","warszawa"],["Tschechien","Prag","praha"],["Slowakei","Bratislava","pressburg"],["Ungarn","Budapest"],["Slowenien","Ljubljana","laibach"]]],
+ ["Balkan",[["Kroatien","Zagreb"],["Bosnien und Herzegowina","Sarajevo"],["Serbien","Belgrad","beograd"],["Montenegro","Podgorica"],["Kosovo","Pristina","prishtina"],["Albanien","Tirana"],["Nordmazedonien","Skopje"],["Bulgarien","Sofia"]]],
+ ["Osteuropa",[["Rumänien","Bukarest","bucuresti"],["Moldau","Chisinau","kischinau|kischinjow"],["Ukraine","Kiew","kyjiw|kiev|kyiv"],["Belarus","Minsk"],["Russland","Moskau","moskwa"]]],
+ ["Zwischen Europa und Asien",[["Türkei","Ankara"],["Georgien","Tiflis","tbilisi"],["Armenien","Eriwan","jerewan|yerevan"],["Aserbaidschan","Baku"],["Kasachstan","Astana"]]]
+];
+const ALL=[];REG.forEach((r,ri)=>r[1].forEach(c=>ALL.push({land:c[0],stadt:c[1],alt:(c[2]||'').split('|').filter(Boolean),r:ri})));
+const STAMPCOL=['#2a4fb5','#1f8a5b','#8c1c2e','#7b3fb0','#c25b12','#0f7c8c','#3d4a63','#a3337a'];
+
+/* ---------- Auswahl der Regionen ---------- */
+let sel=store.get('sel',[0]);if(!Array.isArray(sel))sel=[0];sel=sel.filter(i=>i<REG.length);if(!sel.length)sel=[0];
+const pool=()=>ALL.filter(c=>sel.includes(c.r));
+function setInfo(){const p=pool();const t=sel.length===REG.length?`Du übst: ganz Europa (${p.length} Länder)`:`Du übst: ${sel.map(i=>REG[i][0]).join(', ')} (${p.length} Länder)`;for(let i=0;i<=6;i++){const el=$('setInfo'+i);if(el)el.textContent=t}}
+function renderRegs(){$('regs').innerHTML=REG.map((r,i)=>`<button data-i="${i}" aria-pressed="${sel.includes(i)}">${esc(r[0])}<span>${r[1].length} Länder</span></button>`).join('');$('regs').querySelectorAll('button').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;if(sel.includes(i)){if(sel.length>1)sel=sel.filter(x=>x!==i)}else sel=[...sel,i].sort((a,b)=>a-b);renderRegs()})}
+let sheetChanged=false,selBefore='';
+function openSheet(){selBefore=JSON.stringify(sel);renderRegs();$('sheet').classList.add('on')}
+$('regAll').onclick=()=>{sel=REG.map((_,i)=>i);renderRegs()};
+$('sheetOk').onclick=()=>{$('sheet').classList.remove('on');if(JSON.stringify(sel)!==selBefore){store.set('sel',sel);setInfo();enter(cur,true)}};
+$('sheet').addEventListener('click',e=>{if(e.target===$('sheet'))$('sheetOk').click()});
+document.querySelectorAll('[data-set]').forEach(b=>b.onclick=openSheet);
+
+/* ---------- Pass: Punkte und Stempel ---------- */
+let M=store.get('m',{});
+let toastT=null;
+function stampSvg(c,col,big){const n=c.stadt.length>11?11:15;return `<svg viewBox="0 0 80 80" aria-hidden="true"><g transform="rotate(${(c.land.length*7)%24-12} 40 40)"><circle cx="40" cy="40" r="34" fill="none" stroke="${col}" stroke-width="4"/><circle cx="40" cy="40" r="27" fill="none" stroke="${col}" stroke-width="1.5"/><text x="40" y="${big?45:45}" text-anchor="middle" fill="${col}" font-family="Outfit,system-ui,sans-serif" font-weight="800" font-size="${n}">${esc(c.stadt.toUpperCase().slice(0,14))}</text><path d="M40 13l2 4 4 .5-3 3 .8 4.3-3.8-2-3.8 2 .8-4.3-3-3 4-.5z" fill="${col}"/></g></svg>`}
+function toast(c){const old=document.querySelector('.toast');if(old)old.remove();const d=document.createElement('div');d.className='toast';d.innerHTML=stampSvg(c,STAMPCOL[c.r])+`<span>Neuer Stempel!<br><span style="font-weight:600;color:#5a6070">${esc(c.land)}: ${esc(c.stadt)}</span></span>`;document.body.appendChild(d);clearTimeout(toastT);toastT=setTimeout(()=>d.remove(),2600)}
+function score(c,d){const k=c.land,old=M[k]||0,n=Math.max(0,Math.min(3,old+d));M[k]=n;store.set('m',M);if(old<3&&n===3)toast(c);passCount()}
+function passCount(){$('passCount').textContent=ALL.filter(c=>(M[c.land]||0)>=3).length}
+
+/* ---------- Antworten prüfen ---------- */
+const norm=s=>String(s).toLowerCase().replace(/ä/g,'a').replace(/ö/g,'o').replace(/ü/g,'u').replace(/ß/g,'ss').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/ae/g,'a').replace(/oe/g,'o').replace(/ue/g,'u').replace(/[^a-z]/g,'');
+function lev(a,b){const m=a.length,n=b.length;let p=Array.from({length:n+1},(_,j)=>j);for(let i=1;i<=m;i++){const q=[i];for(let j=1;j<=n;j++)q[j]=Math.min(p[j]+1,q[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=q}return p[n]}
+function check(input,c,dir){const g=norm(input);if(!g)return 0;const goals=dir===0?[c.stadt,...c.alt]:[c.land];let best=9;goals.forEach(x=>{const t=norm(x);if(g===t)best=0;else{const d=lev(g,t);const lim=t.length>=8?2:t.length>=5?1:0;if(d<=lim)best=Math.min(best,1)}});return best===0?2:best===1?1:0}
+
+/* ---------- Start ---------- */
+const STEPS=[["entdecken","Entdecken","Alle Länder und Hauptstädte anschauen, dann abdecken und prüfen","Zum Anfangen"],["karten","Lernkarten","Karte umdrehen: Gewusst oder nochmals?","Zum Einprägen"],["memory","Memory","Land und Hauptstadt finden","Zum Merken"],["quiz","Quiz","10 Fragen: auswählen oder selbst eintippen","Zum Prüfen"],["blitz","Blitz-Runde","60 Sekunden: Richtig oder falsch?","Für Schnelle"],["duell","Duell","Zu zweit: Wer tippt zuerst richtig?","Zum Kräftemessen"]];
+$('steps').innerHTML=STEPS.map((s,i)=>`<a class="step" href="#${s[0]}"><span class="n">${i+1}</span><div><b>${s[1]}</b><span>${s[2]}</span></div><em>${s[3]}</em></a>`).join('');
+
+/* ---------- 1 Entdecken ---------- */
+let eHid=false,eOpen=new Set();
+function eRender(){const rs=sel;$('eList').innerHTML=rs.map(ri=>`<div class="reg"><h3>${esc(REG[ri][0])}</h3><div class="list">${ALL.filter(c=>c.r===ri).map(c=>{const st=(M[c.land]||0)>=3;const hid=eHid&&!eOpen.has(c.land);return `<button class="lrow" data-k="${esc(c.land)}"><span>${esc(c.land)}</span><span class="cap${hid?' hid':''}">${hid?'':esc(c.stadt)}</span>${st?stampSvg(c,STAMPCOL[c.r]):'<span></span>'}</button>`}).join('')}</div></div>`).join('');
+ $('eList').querySelectorAll('.lrow').forEach(b=>b.onclick=()=>{if(!eHid)return;const k=b.dataset.k;eOpen.has(k)?eOpen.delete(k):eOpen.add(k);eRender()})}
+$('eShow').onclick=()=>{eHid=false;seg([$('eShow'),$('eHide')],$('eShow'));eRender()};
+$('eHide').onclick=()=>{eHid=true;eOpen.clear();seg([$('eShow'),$('eHide')],$('eHide'));eRender()};
+
+/* ---------- 2 Lernkarten ---------- */
+let K={dir:0,deck:[],done:0,total:0,open:false};
+function kStart(){K.deck=shuffle(pool());K.total=K.deck.length;K.done=0;K.open=false;kRender()}
+function kRender(){$('kProg').style.width=(K.total?K.done/K.total*100:0)+'%';
+ if(!K.deck.length){$('kInfo').textContent='';$('kBox').innerHTML=`<div class="card"><small>Geschafft!</small><div class="serif">Alle ${K.total} Karten gewusst</div><p style="margin:0;color:#4d5364">Super! Weiter geht's mit dem Memory, oder nimm im Menü «Länder wählen» eine neue Region dazu.</p></div><div class="row"><button class="btn" id="kAgain">Nochmals von vorne</button><a class="btn gold" href="#memory" style="text-align:center;text-decoration:none;display:grid;place-items:center">Weiter zu Stufe 3</a></div>`;$('kAgain').onclick=kStart;return}
+ $('kInfo').textContent=`${K.done} von ${K.total} erledigt · noch ${K.deck.length} Karten`;
+ const c=K.deck[0],q=K.dir===0?c.land:c.stadt,a=K.dir===0?c.stadt:c.land;
+ $('kBox').innerHTML=`<button class="flip" id="kCard"><small>${K.dir===0?'Welche Hauptstadt hat …':'Von welchem Land ist das die Hauptstadt?'}</small><span class="serif">${esc(q)}</span>${K.open?`<span class="serif ans">${esc(a)}</span>`:'<span class="tap">Erst überlegen, dann antippen zum Umdrehen</span>'}</button>`+(K.open?`<div class="row"><button class="btn alt" id="kNo">Nochmals</button><button class="btn gold" id="kYes">Gewusst</button></div>`:'');
+ $('kCard').onclick=()=>{if(!K.open){K.open=true;kRender()}};
+ if(K.open){$('kYes').onclick=()=>{score(c,1);K.deck.shift();K.done++;K.open=false;kRender()};$('kNo').onclick=()=>{const x=K.deck.shift();K.deck.splice(Math.min(3,K.deck.length),0,x);K.open=false;kRender()}}}
+$('kDir0').onclick=()=>{K.dir=0;seg([$('kDir0'),$('kDir1')],$('kDir0'));kStart()};
+$('kDir1').onclick=()=>{K.dir=1;seg([$('kDir0'),$('kDir1')],$('kDir1'));kStart()};
+
+/* ---------- 3 Memory ---------- */
+let Mm={cards:[],open:[],moves:0,found:0,pairs:0,lock:false};
+function mStart(){const ps=shuffle(pool()).slice(0,6);Mm.pairs=ps.length;Mm.moves=0;Mm.found=0;Mm.open=[];Mm.lock=false;
+ Mm.cards=shuffle(ps.flatMap((c,i)=>[{id:i,t:c.land,k:'land',c},{id:i,t:c.stadt,k:'stadt',c}])).map(x=>({...x,st:'back'}));mRender()}
+function mRender(){$('mInfo').textContent=Mm.found===Mm.pairs?`Alle ${Mm.pairs} Paare gefunden in ${Mm.moves} Zügen!${Mm.moves<=Mm.pairs+3?' Wow, super Gedächtnis!':''}`:`Gefunden: ${Mm.found} von ${Mm.pairs} Paaren · Züge: ${Mm.moves}`;
+ $('mGrid').innerHTML=Mm.cards.map((x,i)=>`<button class="mc ${x.st==='back'?'back':x.st==='ok'?'ok':x.st==='no'?'no':x.k}" data-i="${i}" aria-label="${x.st==='back'?'verdeckte Karte':esc(x.t)}">${x.st==='back'?'?':esc(x.t)}</button>`).join('');
+ $('mGrid').querySelectorAll('button').forEach(b=>b.onclick=()=>mTap(+b.dataset.i))}
+function mTap(i){const x=Mm.cards[i];if(Mm.lock||x.st!=='back')return;x.st='up';Mm.open.push(i);
+ if(Mm.open.length===2){Mm.moves++;const [a,b]=Mm.open.map(j=>Mm.cards[j]);
+  if(a.id===b.id&&a.k!==b.k){a.st=b.st='ok';Mm.found++;Mm.open=[];score(a.c,1)}
+  else{Mm.lock=true;a.st=b.st='no';mRender();setTimeout(()=>{a.st=b.st='back';Mm.open=[];Mm.lock=false;mRender()},1100);return}}
+ mRender()}
+$('mNew').onclick=mStart;
+
+/* ---------- 4 Quiz ---------- */
+let Q={mode:0,dir:0,list:[],i:0,right:0,miss:[],answered:false};
+function qStart(){const p=pool();let l=shuffle(p);while(l.length<10)l=l.concat(shuffle(p));Q.list=l.slice(0,10);Q.i=0;Q.right=0;Q.miss=[];Q.answered=false;qRender()}
+function opts(c,dir){const key=dir===0?'stadt':'land';const near=shuffle(ALL.filter(x=>x!==c&&x.r===c.r));const far=shuffle(ALL.filter(x=>x!==c&&x.r!==c.r));const pick=[...near,...far].slice(0,3).map(x=>x[key]);return shuffle([c[key],...pick])}
+function qRender(){$('qProg').style.width=(Q.i/Q.list.length*100)+'%';
+ if(Q.i>=Q.list.length){const r=Q.right;const msg=r===10?'Perfekt! Alle richtig!':r>=8?'Sehr gut!':r>=5?'Gut gemacht, da geht noch mehr!':'Weiter üben, du schaffst das!';
+  $('qBox').innerHTML=`<div class="card"><small>Dein Ergebnis</small><div class="serif">${r} von 10</div><p style="margin:0;color:#4d5364">${msg}</p></div>`+(Q.miss.length?`<h3>Diese übst du nochmals</h3><div class="miss">${Q.miss.map(c=>`<div><span>${esc(c.land)}</span><b>${esc(c.stadt)}</b></div>`).join('')}</div>`:'')+`<div class="row"><button class="btn gold" id="qAgain">Neues Quiz</button></div>`;$('qAgain').onclick=qStart;return}
+ const c=Q.list[Q.i],q=Q.dir===0?c.land:c.stadt;
+ let h=`<div class="card"><small>Frage ${Q.i+1} von 10 · ${Q.dir===0?'Wie heisst die Hauptstadt von':'Von welchem Land ist das die Hauptstadt?'}</small><div class="serif">${esc(q)}${Q.dir===0?'?':''}</div></div>`;
+ if(Q.mode===0){h+=`<div class="opts" id="qOpts">${opts(c,Q.dir).map(o=>`<button data-o="${esc(o)}">${esc(o)}</button>`).join('')}</div>`}
+ else{h+=`<form id="qForm" class="row" autocomplete="off"><input id="qIn" placeholder="${Q.dir===0?'Hauptstadt':'Land'} eintippen" autocapitalize="words" spellcheck="false"><button class="btn gold" style="flex:0 0 auto">Prüfen</button></form>`}
+ h+=`<div id="qFb"></div>`;$('qBox').innerHTML=h;Q.answered=false;
+ if(Q.mode===0)$('qOpts').querySelectorAll('button').forEach(b=>b.onclick=()=>{if(Q.answered)return;const right=b.dataset.o===(Q.dir===0?c.stadt:c.land);$('qOpts').querySelectorAll('button').forEach(x=>{if(x.dataset.o===(Q.dir===0?c.stadt:c.land))x.classList.add('ok')});if(!right)b.classList.add('no');qDone(c,right?2:0)});
+ else{const f=$('qForm');f.onsubmit=e=>{e.preventDefault();if(Q.answered)return;const v=$('qIn').value;if(!v.trim()){$('qIn').focus();return}qDone(c,check(v,c,Q.dir))};setTimeout(()=>{try{$('qIn').focus()}catch(e){}},60)}}
+function qDone(c,res){Q.answered=true;const a=Q.dir===0?c.stadt:c.land;
+ if(res>0){Q.right++;score(c,1)}else{Q.miss.push(c);score(c,-1)}
+ $('qFb').innerHTML=`<div class="fb ${res>0?'ok':'no'}">${res===2?'Richtig!':res===1?`Fast perfekt! Man schreibt es so: ${esc(a)}`:`Leider falsch. Richtig ist: <b>${esc(a)}</b>`}</div><div class="row"><button class="btn" id="qNext">${Q.i===9?'Zum Ergebnis':'Nächste Frage'}</button></div>`;
+ $('qNext').onclick=()=>{Q.i++;qRender()};setTimeout(()=>{try{$('qNext').focus()}catch(e){}},30)}
+$('qM0').onclick=()=>{Q.mode=0;seg([$('qM0'),$('qM1')],$('qM0'));qStart()};
+$('qM1').onclick=()=>{Q.mode=1;seg([$('qM0'),$('qM1')],$('qM1'));qStart()};
+$('qD0').onclick=()=>{Q.dir=0;seg([$('qD0'),$('qD1')],$('qD0'));qStart()};
+$('qD1').onclick=()=>{Q.dir=1;seg([$('qD0'),$('qD1')],$('qD1'));qStart()};
+
+/* ---------- 5 Blitz ---------- */
+let B={iv:null,left:60,pts:0,cur:null,truth:false,best:store.get('best',0),wrong:[]};
+function bIdle(){clearInterval(B.iv);B.iv=null;B.left=60;B.pts=0;bTime();$('bBox').innerHTML=`<div class="card"><small>Bereit?</small><div class="serif">60 Sekunden</div><p style="margin:0;color:#4d5364">${B.best?`Dein Rekord: ${B.best} Punkte`:'Noch kein Rekord. Leg los!'}</p></div><div class="row"><button class="btn gold" id="bGo">Los geht's!</button></div>`;$('bGo').onclick=bStart}
+function bTime(){$('bT').textContent=B.left;$('bBar').style.width=(B.left/60*100)+'%';$('bPts').textContent=B.pts}
+function bStart(){B.pts=0;B.left=60;B.wrong=[];bTime();$('bBox').innerHTML=`<div class="card" id="bCard"><small>Stimmt das?</small><div class="serif" id="bQ" style="font-size:clamp(26px,6.5vw,40px)"></div></div><div class="tf"><button class="btn" style="background:var(--green);color:#fff" id="bYes">Richtig</button><button class="btn" style="background:var(--wrong);color:#fff" id="bNo">Falsch</button></div>`;
+ $('bYes').onclick=()=>bAns(true);$('bNo').onclick=()=>bAns(false);bNext();
+ B.iv=setInterval(()=>{B.left--;bTime();if(B.left<=0)bEnd()},1000)}
+function bNext(){const p=pool();const c=p[Math.floor(Math.random()*p.length)];B.cur=c;B.truth=Math.random()<.5;let shown=c.stadt;if(!B.truth){const o=ALL.filter(x=>x!==c);const near=o.filter(x=>x.r===c.r);const src=near.length&&Math.random()<.7?near:o;shown=src[Math.floor(Math.random()*src.length)].stadt}
+ $('bQ').textContent=`Die Hauptstadt von ${c.land} ist ${shown}.`;$('bCard').style.animation='none';void $('bCard').offsetWidth;$('bCard').style.animation=''}
+function bAns(v){if(!B.iv)return;const ok=v===B.truth;B.pts=Math.max(0,B.pts+(ok?1:-1));if(ok&&B.truth)score(B.cur,1);if(!ok){score(B.cur,-1);if(!B.wrong.includes(B.cur))B.wrong.push(B.cur)}
+ const card=$('bCard');card.classList.remove('flash-ok','flash-no');void card.offsetWidth;card.classList.add(ok?'flash-ok':'flash-no');bTime();bNext()}
+function bEnd(){clearInterval(B.iv);B.iv=null;const rec=B.pts>B.best;if(rec){B.best=B.pts;store.set('best',B.best)}
+ $('bBox').innerHTML=`<div class="card"><small>Zeit um!</small><div class="serif">${B.pts} Punkte</div><p style="margin:0;color:#4d5364">${rec?'Neuer Rekord! Grossartig!':`Dein Rekord: ${B.best} Punkte`}</p></div>`+(B.wrong.length?`<h3>Hier hast du dich vertan</h3><div class="miss">${B.wrong.map(c=>`<div><span>${esc(c.land)}</span><b>${esc(c.stadt)}</b></div>`).join('')}</div>`:'')+`<div class="row"><button class="btn gold" id="bGo">Nochmals spielen</button></div>`;$('bGo').onclick=bStart}
+
+/* ---------- 6 Duell ---------- */
+let D={n:['',''],p:[0,0],c:null,lock:[false,false],done:false,no:0,last:null};
+const GOAL=7;
+function dStart(){D.n=[$('dA').value.trim()||'Spieler:in 1',$('dB').value.trim()||'Spieler:in 2'];D.p=[0,0];D.no=0;$('dNames').hidden=true;$('dStartRow').hidden=true;$('dGame').hidden=false;dNext()}
+function dNext(){const p=pool();let c;do{c=p[Math.floor(Math.random()*p.length)]}while(p.length>1&&c===D.last);D.last=c;D.c=c;D.lock=[false,false];D.done=false;D.no++;
+ const o=opts(c,0);$('dNo').textContent=`Frage ${D.no} · Wie heisst die Hauptstadt von`;$('dQ').textContent=c.land+'?';
+ [0,1].forEach(s=>{const el=$(s?'dSB':'dSA');el.className='side '+(s?'b':'a');el.innerHTML=`<div class="hd"><span>${esc(D.n[s])}</span><span class="serif">${D.p[s]}</span></div>`+shuffle(o).map(x=>`<button data-o="${esc(x)}">${esc(x)}</button>`).join('');
+  el.querySelectorAll('button').forEach(b=>b.onclick=()=>dTap(s,b))})}
+function dTap(s,b){if(D.done||D.lock[s])return;const el=$(s?'dSB':'dSA');
+ if(b.dataset.o===D.c.stadt){D.done=true;D.p[s]++;el.classList.add('win');el.querySelector('.serif').textContent=D.p[s];b.style.background='var(--gold)';
+  if(D.p[s]>=GOAL){setTimeout(()=>{$('dNo').textContent='Duell vorbei';$('dQ').textContent=`${D.n[s]} gewinnt ${D.p[s]} zu ${D.p[1-s]}!`;['dSA','dSB'].forEach(id=>$(id).querySelectorAll('button').forEach(x=>x.disabled=true))},500);return}
+  setTimeout(dNext,1200)}
+ else{D.lock[s]=true;el.classList.add('lock');b.style.background='var(--wrong)';b.style.color='#fff';el.querySelectorAll('button').forEach(x=>x.disabled=true);
+  if(D.lock[0]&&D.lock[1]){D.done=true;$('dQ').textContent=`Beide falsch! Es ist ${D.c.stadt}.`;setTimeout(dNext,1800)}}}
+$('dStart').onclick=dStart;
+$('dStop').onclick=()=>{$('dGame').hidden=true;$('dNames').hidden=false;$('dStartRow').hidden=false};
+
+/* ---------- Pass ---------- */
+function pRender(){const n=ALL.filter(c=>(M[c.land]||0)>=3).length;$('pProg').style.width=(n/ALL.length*100)+'%';$('pInfo').textContent=`${n} von ${ALL.length} Stempeln gesammelt`;
+ $('pList').innerHTML=REG.map((r,ri)=>`<h3 style="color:#fff;font-family:Outfit,sans-serif;font-size:22px">${esc(r[0])}</h3><div class="stamps">${ALL.filter(c=>c.r===ri).map(c=>{const s=M[c.land]||0;const got=s>=3;return `<div class="stamp">${got?stampSvg(c,STAMPCOL[ri]):'<svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="32" fill="none" stroke="#d3d7e1" stroke-width="3" stroke-dasharray="6 5"/><text x="40" y="50" text-anchor="middle" fill="#c3c7d2" font-family="Outfit,system-ui,sans-serif" font-weight="800" font-size="28">?</text></svg>'}<b>${esc(c.land)}</b><span>${got?esc(c.stadt):'noch kein Stempel'}</span><div class="dotsm">${[0,1,2].map(j=>`<i class="${j<s?'f':''}"></i>`).join('')}</div></div>`}).join('')}</div>`).join('')}
+$('pReset').onclick=()=>{$('pConf').hidden=false};$('pNo').onclick=()=>{$('pConf').hidden=true};
+$('pYes').onclick=()=>{M={};store.set('m',M);$('pConf').hidden=true;passCount();pRender()};
+
+/* ---------- QR-Codes ---------- */
+const QRD={"start": ["111111100100100010110101001111111", "100000100101100100101110101000001", "101110101011001010000111101011101", "101110101101000000100011101011101", "101110101110011111001101001011101", "100000101111100001010010101000001", "111111101010101010101010101111111", "000000001001101010111111100000000", "101111100010111001011010001111100", "001111011010110001111001001101101", "110111100010011101001100110010110", "111101001001010001111110000011100", "101011111011101110001010010011001", "100000010010110100100011001000111", "000101101111101111001100011011110", "000101011000111100000110011101100", "110111100010101101001011010111001", "101000000101101010111101001101101", "101000111111000110101000100110110", "010000000100100110001111010111111", "111101101001100100110011110011011", "111111001010110111001101101001101", "101011101100011000110000101101110", "100101010011000010011100001001110", "101000110100110011010010111111000", "000000001000001011010110100010101", "111111100101111101001111101010100", "100000101010010101110111100011111", "101110101000000010000000111111011", "101110101100010100100101110010111", "101110101001001110001110101100100", "100000100010011100111111010011100", "111111101001011101011011100101010"], "entdecken": ["111111100001000010110101001111111", "100000100110000100001110101000001", "101110101101001010100111101011101", "101110101011100001001011101011101", "101110101011111111111101001011101", "100000101010100001000010101000001", "111111101010101010101010101111111", "000000001010001010111111100000000", "101111100110111001011010001111100", "100010011011010000111001001101101", "001011100101111100001100110010110", "000000001000110000111110000011100", "100110110100001101000010010011001", "011010000100000100111011001000111", "000010100101011101001100011011110", "011000010001101010001110011101100", "110101111100000001001011010111001", "011100010011101010111101001101101", "100100111000100110001000100110110", "010110000011111110001111010111111", "011111101000010101010011110011011", "110001011111111011111101101001101", "101011100000010110101000101101110", "100110001011111110010100001001111", "101101110111000111000010111111001", "000000001001001010010110100010101", "111111100000000101101111101010100", "100000101001001100010111100011111", "101110101101101001000000111111011", "101110101110110010110101110010111", "101110101111000110001110101100100", "100000100001001000111111010011100", "111111101011100001011011100101010"], "karten": ["111111100111110010110101001111111", "100000100110011101101110101000001", "101110101001010010100111101011101", "101110101101001011001011101011101", "101110101010010101011101001011101", "100000101111000111001010101000001", "111111101010101010101010101111111", "000000001000101100100111100000000", "101111100001111101001010001111100", "101110001100100000111001001101101", "100110111000000100001100110010110", "110100010100001000111110000011100", "011110111001100101000010010011001", "000001010100101110111011001000111", "010111101110001001001100011011110", "010111011110100010010110011101100", "011100111000010001011011010111001", "010110001000011010111101001101101", "111000101101100110001000100110110", "000110000011000110001111010111111", "101111111010110111010011110011011", "101101001010111101111101101001101", "101110110011110110101000101101110", "101110001010100100010100001001100", "100101100100010111000010111111001", "000000001010000011010110100010101", "111111100111111101001111101010100", "100000101010010100110111100011111", "101110101000111000100000111111011", "101110101111010110110101110010111", "101110101111011000001110101100100", "100000100010001010111111010011100", "111111101100011001011011100101010"], "memory": ["111111100111110011110101001111111", "100000100110011100001110101000001", "101110101001010010000111101011101", "101110101111001011000011101011101", "101110101000110101111101001011101", "100000101111000111001010101000001", "111111101010101010101010101111111", "000000001001001100101111100000000", "101111100001111101001010001111100", "101110001000100001111001001101101", "000100111000000101001100110010110", "110111010100001000011110000011100", "101011110001100101000010010011001", "000101010110101110011011001000111", "011111111110001001001100011011110", "010111010111100010001110011101100", "010100101001010001011011010111001", "110110001100011010111101001101101", "011011101011101111101000100110110", "000101000111010110101111010111111", "011010111010101111010011110011011", "111101011010011101011101101001101", "100110101010110110101000101101110", "100010001010000100010100001001100", "101101100101010111000010111111001", "000000001010000011010110100010101", "111111100111110100101111101010100", "100000101100011100010111100011111", "101110101010011000100000111111011", "101110101111011110110101110010111", "101110101111111000001110101100100", "100000100011101010111111010011100", "111111101100011001011011100101010"], "quiz": ["111111100101101000101110001111111", "100000101100111000101010101000001", "101110101101010010000111101011101", "101110101111000101001101101011101", "101110100001010101011101001011101", "100000100011000011001110101000001", "111111101010101010101010101111111", "000000001000001000101011100000000", "100000101010011101001010011001110", "011000010001101111110111000011100", "011111110101000101101100110010110", "110111011110101100111010000111100", "101000101011011111110001001000010", "001100000110001010111111001100111", "100101111001101001001100011011110", "110000001101010100001000010011101", "010001101001101001001011010111001", "001100010000000111111001001001101", "011000111000010100010011111101101", "110011011101110011101011010011111", "100100100110110110011011110011011", "111000011000011011110011100111100", "100110100110001110101000101101110", "101011000100011000010000001101101", "110101110100110100011001111110001", "000000001000100110010010100010101", "111111100101010100101111101010100", "100000100011111010011001100011110", "101110100101000000100000111111011", "101110100110111010010001110110111", "101110100000110011010101110111111", "100000100100100110111011010111100", "111111101010011001011011100101010"], "blitz": ["111111100001100011110101001111111", "100000100110100100101110101000001", "101110101101001010000111101011101", "101110101001100001000011101011101", "101110101100011111011101001011101", "100000101001100001000010101000001", "111111101010101010101010101111111", "000000001100001010101111100000000", "101111100100011001011010001111100", "111101010010110000111001001101101", "100101101100011100001100110010110", "000110010110010000111110000011100", "000100100110101111000010010011001", "010111000110010100011011001000111", "000111101010010111000100011011110", "001101001011111100010110011101100", "100110111100100101001011010111001", "001111000001011011111101001101101", "001111111100110111101000100110110", "111011000100110110101111010111111", "011110100010111100110011110011011", "110101000101111111111101101001101", "100111110101001000101000101101110", "101001011000001010010100001001111", "101000110011001011000010111111010", "000000001010001011010110100010101", "111111100100101101001111101010100", "100000101011110101110111100011111", "101110101010101010000000111111011", "101110101110100100110101110010111", "101110101101100110001110101100100", "100000100110101100111111010011100", "111111101010000101011011100101010"], "duell": ["111111100101100010110101001111111", "100000100000100100001110101000001", "101110101101001010000111101011101", "101110101101100001000011101011101", "101110101100111111111101001011101", "100000101001100001001010101000001", "111111101010101010101010101111111", "000000001100101010101111100000000", "101111100100011001001010001111100", "111101010110110001111001001101101", "110110101110011100001100110010110", "110100010000010000111110000011100", "110010100000001111001010010011001", "010110000110010100111011001000111", "001011111010110111000100011011110", "001101011011111100001110011101100", "100110101101100101001011010111001", "101101000101011011111101001101101", "101111111100110110001000100110110", "111000000110110110101111010111111", "001110100010111100110011110011011", "110000000111111111111101101001101", "100111110101101000101000101101110", "101101001000001010010100001001111", "100000100010001011000010111111010", "000000001110001011010110100010101", "111111100010100101001111101010100", "100000101011111101110111100011111", "101110101110010010000000111111011", "101110101100100100110101110010111", "101110101101000110001110101100100", "100000100110001100111111010011100", "111111101010000101011011100101010"]};
+const QG=[["start","Alle Stufen","Startseite"]].concat(STEPS.map((s,i)=>[s[0],s[1],'Stufe '+(i+1)]));
+function qrSvg(k){const m=QRD&&QRD[k];if(!m)return '<p style="font-size:13px;color:#5a6070">QR-Code folgt</p>';const N=m.length,b=2;let d='';m.forEach((r,y)=>{for(let x=0;x<N;x++)if(r[x]==='1')d+=`M${x+b} ${y+b}h1v1h-1z`});return `<svg viewBox="0 0 ${N+2*b} ${N+2*b}" shape-rendering="crispEdges" role="img" aria-label="QR-Code"><rect width="100%" height="100%" fill="#fff"/><path d="${d}" fill="#1b1f2a"/></svg>`}
+$('qr-start').innerHTML=qrSvg('start');
+$('qrGrid').innerHTML=QG.slice(1).map(g=>`<div>${qrSvg(g[0])}<b>${esc(g[1])}</b><span>${esc(g[2])}</span></div>`).join('');
+function wrap(c,t,maxW){const w=t.split(' '),out=[];let l='';for(const x of w){const tt=l?l+' '+x:x;if(c.measureText(tt).width>maxW&&l){out.push(l);l=x}else l=tt}if(l)out.push(l);return out}
+async function qrPng(){try{await document.fonts.ready}catch(e){}
+ const W=2480,H=3508,S=W/794,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');x.scale(S,S);
+ const RD='#8c1c2e',IK='#1b1f2a',MU='#5a6070',LN='#e3e5ec',GO='#c99a10';const F=(s,w,serif)=>serif?`800 ${s}px Outfit, Arial, sans-serif`:`${w||400} ${s}px "DM Sans", Arial, sans-serif`;
+ x.fillStyle='#fff';x.fillRect(0,0,794,1123);x.fillStyle=RD;x.fillRect(0,0,794,14);
+ function qr(k,X,Y,size){const m=QRD[k],N=m.length+4,u=size/N;x.fillStyle='#fff';x.fillRect(X,Y,size,size);x.fillStyle=IK;m.forEach((r,yy)=>{for(let xx=0;xx<r.length;xx++)if(r[xx]==='1')x.fillRect(X+(xx+2)*u,Y+(yy+2)*u,u+.02,u+.02)})}
+ function rr(X,Y,w,h,r){x.beginPath();x.moveTo(X+r,Y);x.arcTo(X+w,Y,X+w,Y+h,r);x.arcTo(X+w,Y+h,X,Y+h,r);x.arcTo(X,Y+h,X,Y,r);x.arcTo(X,Y,X+w,Y,r);x.closePath()}
+ x.fillStyle=RD;x.font=F(14,700);x.fillText('Geografie · Hauptstädte Europas',48,64);
+ x.fillStyle=IK;x.font=F(48,0,1);x.fillText('Hauptstadt-Reise',48,118);
+ x.fillStyle=MU;x.font=F(18);wrap(x,'Scanne den Code mit dem iPad, sammle Stempel in deinem Reisepass. Spiel die Stufen der Reihe nach.',540).forEach((l,i)=>x.fillText(l,48,152+i*25));
+ x.save();x.translate(690,92);x.fillStyle=GO;for(let i=0;i<12;i++){const a=i/12*Math.PI*2;x.beginPath();x.arc(Math.cos(a)*42,Math.sin(a)*42,5,0,7);x.fill()}x.restore();
+ x.strokeStyle=RD;x.lineWidth=2;rr(48,212,698,262,20);x.stroke();qr('start',66,228,230);
+ x.fillStyle=RD;x.font=F(15,700);x.fillText('Ein Code für alles',330,300);
+ x.fillStyle=IK;x.font=F(36,0,1);x.fillText('Alle sechs Stufen',330,344);
+ x.font=F(17);wrap(x,'Startseite mit allen Spielen und deinem Reisepass. Oben im Menü wählst du die Stufe.',380).forEach((l,i)=>x.fillText(l,330,380+i*24));
+ const cw=(698-28)/3,ch=286;
+ STEPS.forEach((g,i)=>{const X=48+(i%3)*(cw+14),Y=496+Math.floor(i/3)*(ch+14);x.strokeStyle=LN;x.lineWidth=1.5;rr(X,Y,cw,ch,16);x.stroke();qr(g[0],X+(cw-140)/2,Y+14,140);
+  x.textAlign='center';x.fillStyle=RD;x.font=F(13,700);x.fillText('Stufe '+(i+1),X+cw/2,Y+176);
+  x.fillStyle=IK;x.font=F(21,0,1);x.fillText(g[1],X+cw/2,Y+202);
+  let yy=Y+228;x.fillStyle=MU;x.font=F(14);wrap(x,g[2],cw-28).forEach(l=>{x.fillText(l,X+cw/2,yy);yy+=19});x.textAlign='left'});
+ return new Promise(r=>c.toBlob(r,'image/png'))}
+let dlNs=null;(async()=>{try{dlNs=await window.claude?.use?.('downloads')}catch(e){dlNs=null}})();
+$('qrDl').onclick=async()=>{const msg=$('qrMsg');msg.hidden=false;if(!QRD){msg.textContent='Die QR-Codes sind noch nicht bereit.';return}msg.textContent='Karte wird erstellt …';
+ try{const blob=await qrPng();if(!dlNs){const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download='QR-Karte Hauptstadt-Reise.png';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);msg.textContent='Heruntergeladen. Am besten in A4 ohne Skalierung drucken.';return}
+  await dlNs.save({filename:'QR-Karte Hauptstadt-Reise.png',data:blob});msg.textContent='Gespeichert. Am besten in A4 ohne Skalierung drucken.'}
+ catch(e){msg.textContent=e&&e.code==='declined'?'Abgebrochen.':'Herunterladen hat nicht geklappt. Bitte nochmals versuchen oder ein Bildschirmfoto machen.'}};
+
+/* ---------- Routing ---------- */
+const ids=['start',...STEPS.map(s=>s[0]),'pass','qr'];let cur='start';
+function enter(v,force){if(v!=='blitz'&&B.iv)bIdle();
+ if(v==='entdecken')eRender();
+ if(v==='karten'&&(force||!K.total))kStart();
+ if(v==='memory'&&(force||!Mm.cards.length||Mm.found===Mm.pairs))mStart();
+ if(v==='quiz'&&(force||!Q.list.length))qStart();
+ if(v==='blitz'&&!B.iv)bIdle();
+ if(v==='duell'&&force&&!$('dGame').hidden)dNext();
+ if(v==='pass')pRender()}
+function route(){const h=location.hash.slice(1);const v=ids.includes(h)?h:'start';cur=v;document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));document.querySelectorAll('#nav a').forEach(a=>{if(a.getAttribute('href')==='#'+v){a.setAttribute('aria-current','page');try{a.scrollIntoView({inline:'center',block:'nearest'})}catch(e){}}else a.removeAttribute('aria-current')});window.scrollTo(0,0);enter(v,false)}
+addEventListener('hashchange',route);setInfo();passCount();route();
+}
+</script>
+</body>
+</html>
